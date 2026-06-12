@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Zdrofit Schedule",
+  "version": "1.0.0",
+  "description": "Aggregate class schedules from multiple Zdrofit gym locations",
+  "action": {
+    "default_title": "Zdrofit Schedule"
+  },
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "permissions": ["cookies"],
+  "host_permissions": ["https://zdrofit.perfectgym.pl/*"]
+}

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Choose your gyms - Zdrofit Schedule</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        surface: '#13131b',
+                        'surface-dim': '#0d0d15',
+                        'surface-bright': '#34343d',
+                        'surface-container-lowest': '#0d0d15',
+                        'surface-container-low': '#13131b',
+                        'surface-container': '#1f1f27',
+                        'surface-container-high': '#292932',
+                        'surface-container-highest': '#34343d',
+                        'on-surface': '#e4e1ed',
+                        'on-surface-variant': '#c7c4d7',
+                        'inverse-surface': '#e4e1ed',
+                        'inverse-on-surface': '#1f1f27',
+                        outline: '#1c1c24',
+                        'outline-variant': '#464554',
+                        'surface-tint': '#c0c1ff',
+                        primary: '#c0c1ff',
+                        'on-primary': '#1000a9',
+                        'primary-container': '#8083ff',
+                        'on-primary-container': '#0d0096',
+                        'inverse-primary': '#494bd6',
+                        secondary: '#4edea3',
+                        'on-secondary': '#003824',
+                        'secondary-container': '#00a572',
+                        'on-secondary-container': '#00311f',
+                        tertiary: '#f59e0b',
+                        'on-tertiary': '#3d2600',
+                        'tertiary-container': '#a96b00',
+                        'on-tertiary-container': '#291700',
+                        error: '#ef4444',
+                        'on-error': '#3a0000',
+                        'error-container': '#7f1d1d',
+                        'on-error-container': '#ffdad6',
+                        background: '#0d0d15',
+                        'on-background': '#e4e1ed',
+                        'surface-variant': '#34343d',
+                        accent: '#6366f1'
+                    },
+                    fontFamily: {
+                        headline: ['Outfit', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif'],
+                        label: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0d0d15;
+            color: #e4e1ed;
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d15;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1c1c24;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #292932;
+        }
+        .club-row-active {
+            background-color: rgba(99, 102, 241, 0.08);
+            border-color: #6366f1 !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background border-b border-outline">
+<div class="flex justify-between items-center h-14 px-4 max-w-[1100px] mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+<h1 class="font-headline text-[22px] font-semibold leading-[28px] tracking-[-0.01em] text-on-surface">
+                    Zdrofit Schedule
+                </h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors active:scale-95 text-on-surface-variant cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 pb-24 px-4">
+<div class="max-w-[720px] mx-auto">
+<!-- Header Section -->
+<div class="mb-8">
+<h2 class="font-headline text-[32px] font-bold leading-tight mb-2">Choose your gyms</h2>
+<p class="text-on-surface-variant text-[15px]">Select the Zdrofit locations you train at. You can change this later.</p>
+</div>
+<!-- Search Bar -->
+<div class="relative mb-8">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface border border-outline rounded-xl py-3.5 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all" placeholder="Search by name or city..." type="text"/>
+</div>
+<!-- City Groups -->
+<div class="space-y-8">
+<!-- WARSZAWA -->
+<section>
+<div class="flex items-center gap-4 mb-4">
+<span class="font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-accent">Warszawa</span>
+<div class="h-[1px] flex-grow bg-outline"></div>
+</div>
+<div class="space-y-3">
+<!-- Club Row: Selected -->
+<div class="club-row-active flex items-center justify-between p-4 rounded-xl border border-outline bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Wola</span>
+<span class="text-on-surface-variant text-[13px]">67 Kasprzaka St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-accent bg-accent flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary font-bold">check</span>
+</div>
+</div>
+<!-- Club Row: Selected -->
+<div class="club-row-active flex items-center justify-between p-4 rounded-xl border border-outline bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Złote Tarasy</span>
+<span class="text-on-surface-variant text-[13px]">59 Złota St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-accent bg-accent flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary font-bold">check</span>
+</div>
+</div>
+<!-- Club Row: Default -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline bg-surface hover:bg-surface-container transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Mokotów Plac Unii</span>
+<span class="text-on-surface-variant text-[13px]">1 Puławska St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent flex items-center justify-center group-hover:border-on-surface-variant transition-colors">
+</div>
+</div>
+<!-- Club Row: Default -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline bg-surface hover:bg-surface-container transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Bemowo</span>
+<span class="text-on-surface-variant text-[13px]">7 Powstańców Śląskich St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent flex items-center justify-center group-hover:border-on-surface-variant transition-colors">
+</div>
+</div>
+</div>
+</section>
+<!-- KRAKÓW -->
+<section>
+<div class="flex items-center gap-4 mb-4">
+<span class="font-label text-[11px] font-semibold uppercase tracking-[0.06em] text-accent">Kraków</span>
+<div class="h-[1px] flex-grow bg-outline"></div>
+</div>
+<div class="space-y-3">
+<!-- Club Row: Selected -->
+<div class="club-row-active flex items-center justify-between p-4 rounded-xl border border-outline bg-surface-container hover:bg-surface-container-high transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Galeria Krakowska</span>
+<span class="text-on-surface-variant text-[13px]">5 Pawia St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-accent bg-accent flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary font-bold">check</span>
+</div>
+</div>
+<!-- Club Row: Default -->
+<div class="flex items-center justify-between p-4 rounded-xl border border-outline bg-surface hover:bg-surface-container transition-all cursor-pointer group">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">Zdrofit Bonarka</span>
+<span class="text-on-surface-variant text-[13px]">91 Kamieńskiego St</span>
+</div>
+<div class="w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent flex items-center justify-center group-hover:border-on-surface-variant transition-colors">
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Fixed Footer Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline py-4 px-6 z-50">
+<div class="max-w-[720px] mx-auto flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline text-[15px] font-semibold text-on-surface">3 gyms selected</span>
+<span class="text-[12px] text-on-surface-variant">Update anytime in settings</span>
+</div>
+<button class="bg-accent hover:opacity-90 active:scale-95 text-white font-semibold py-3 px-8 rounded-lg shadow-lg shadow-accent/20 transition-all flex items-center gap-2">
+                Continue
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+<!-- Interactive Layer for simulation -->
+<script>
+        // Simple logic for the demo selection interaction
+        document.querySelectorAll('.p-4.rounded-xl').forEach(row => {
+            row.addEventListener('click', () => {
+                const isSelected = row.classList.contains('club-row-active');
+                const checkbox = row.querySelector('.rounded-full');
+                
+                if (isSelected) {
+                    row.classList.remove('club-row-active', 'bg-surface-container');
+                    row.classList.add('bg-surface');
+                    checkbox.innerHTML = '';
+                    checkbox.className = 'w-6 h-6 rounded-full border-2 border-outline-variant bg-transparent flex items-center justify-center group-hover:border-on-surface-variant transition-colors';
+                } else {
+                    row.classList.add('club-row-active', 'bg-surface-container');
+                    row.classList.remove('bg-surface');
+                    checkbox.innerHTML = '<span class="material-symbols-outlined text-[16px] text-on-primary font-bold">check</span>';
+                    checkbox.className = 'w-6 h-6 rounded-full border-2 border-accent bg-accent flex items-center justify-center';
+                }
+                
+                // Update selection counter
+                const selectedCount = document.querySelectorAll('.club-row-active').length;
+                document.querySelector('footer .font-semibold').textContent = `${selectedCount} gym${selectedCount === 1 ? '' : 's'} selected`;
+            });
+        });
+    </script>
+</body></html>
